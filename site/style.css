@@ -129,7 +129,7 @@ article td, article th { border: 1px solid var(--line); padding: 6px 10px; text-
   body { padding: 0 16px 64px; }
   .activity { padding: 14px; }
   .layout { display: flex; flex-direction: column; gap: 24px; margin-top: 16px; }
-  .days { order: -1; margin: 0 -16px; overflow-x: auto; }
+  .days { order: -1; margin: 0 -16px; overflow-x: auto; position: relative; scrollbar-width: none; }
   .days ol { display: flex; width: max-content; padding: 4px 16px; }
   .days small { display: none; }
   .days a { padding: 9px 14px; background: var(--panel); white-space: nowrap; }

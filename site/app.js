@@ -50,7 +50,8 @@ function drawGrid() {
     place(el('span', { className: 'weekday', textContent: name }), row, 1));
 
   let lastLabel = -9;
-  let lastMonth = -1;
+  // Ein angeschnittener erster Monat bekommt keine Beschriftung, sonst verdrängt er den nächsten.
+  let lastMonth = start.getDate() > 14 ? start.getMonth() : -1;
   for (let w = 0; w < weeks; w++) {
     for (let r = 0; r < 7; r++) {
       const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + r);
@@ -95,6 +96,10 @@ function drawList() {
     link.dataset.date = d.date;
     return el('li', {}, link);
   }));
+  // Am Handy ist die Liste ein waagrechter Streifen: gewählten Tag in die Mitte holen.
+  const strip = document.querySelector('.days');
+  const current = strip.querySelector(`[data-date="${shown}"]`);
+  if (current) strip.scrollLeft = current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2;
 }
 
 function markCurrent() {
@@ -139,7 +144,7 @@ async function show() {
   const day = days[at];
   shown = day.date;
 
-  $('title').textContent = longDate(day.date);
+  $('title').textContent = longDate(day.date).replace(/(\d+\.) (\S+) (\d+)$/, '$1\u00a0$2\u00a0$3'); // nur nach dem Wochentag umbrechen
   document.title = `${format(day.date, { day: 'numeric', month: 'long' })} - KI-Briefing`;
   setStep('older', days[at + 1]);
   setStep('newer', days[at - 1]);
